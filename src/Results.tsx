@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react'
-import { documentIds, documents, type CaseResult } from './case'
+import { documentIds, documents, type CaseInput, type CaseResult } from './case'
+import CounterSlip from './CounterSlip'
 import { aadhaarNameRule, type Evidence } from './rules'
 import type { Move, SearchState } from './solver'
 
@@ -50,10 +51,11 @@ function Step({ move }: { move: Move }) {
   )
 }
 
-export default function Results({ result }: { result: CaseResult }) {
+export default function Results({ result, input }: { result: CaseResult; input: CaseInput }) {
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [result])
   const { outcome, state } = result
+  const slipMove = outcome.kind === 'path' ? outcome.moves.find(move => move.rule.id === aadhaarNameRule.id) : undefined
 
   function content() {
     switch (outcome.kind) {
@@ -101,6 +103,9 @@ export default function Results({ result }: { result: CaseResult }) {
       <h2 id="result-heading" tabIndex={-1} ref={heading}>Your correction order</h2>
       {content()}
       {state && <Comparison state={state} />}
+      {slipMove && input.printed.aadhaar && (
+        <CounterSlip move={slipMove} printedName={input.printed.aadhaar.name} correctName={input.intended.name} />
+      )}
     </section>
   )
 }

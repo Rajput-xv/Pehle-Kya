@@ -4,10 +4,10 @@ import { assessCase, type CaseInput, type CaseResult } from './case'
 import Results from './Results'
 
 export default function App() {
-  const [result, setResult] = useState<CaseResult>()
+  const [report, setReport] = useState<{ result: CaseResult; input: CaseInput }>()
 
   function check(input: CaseInput) {
-    setResult(assessCase(input))
+    setReport({ result: assessCase(input), input })
   }
 
   return (
@@ -20,7 +20,7 @@ export default function App() {
       </header>
       <main className="shell layout">
         <aside className="intro">
-          <h1>Which record<br />comes <em>first?</em></h1>
+          <h1>Which record<br /> comes <em>first?</em></h1>
           <p>Compare the details on your records and check whether there’s a verified order to fix them.</p>
           <div className="margin-note">
             <h2>What this covers</h2>
@@ -28,12 +28,12 @@ export default function App() {
           </div>
           <div className="margin-note">
             <h2>Private on this page</h2>
-            <p>Your entries stay in this browser tab. Enter names and dates only. Leave document and account numbers out.</p>
+            <p>Your entries stay in this browser tab. Leave document and account numbers out.</p>
           </div>
         </aside>
         <div className="worksheet">
-          <CaseForm onCheck={check} onEdit={() => setResult(undefined)} />
-          {result && <Results result={result} />}
+          <CaseForm onCheck={check} onEdit={() => setReport(undefined)} />
+          {report && <Results result={report.result} input={report.input} />}
         </div>
       </main>
       <footer className="shell footer">Pehle Kya? <span aria-hidden="true">/</span> Document correction planner for India</footer>

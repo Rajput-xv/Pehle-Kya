@@ -1,4 +1,13 @@
 @font-face {
+  font-family: 'Noto Sans Devanagari';
+  src: url('@fontsource-variable/noto-sans-devanagari/files/noto-sans-devanagari-devanagari-wght-normal.woff2') format('woff2');
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  unicode-range: U+0900-097F, U+1CD0-1CF9, U+200C-200D, U+20B9, U+25CC, U+A8E0-A8FF;
+}
+
+@font-face {
   font-family: 'DM Sans';
   src: url('@fontsource-variable/dm-sans/files/dm-sans-latin-wght-normal.woff2') format('woff2');
   font-style: normal;
@@ -128,6 +137,24 @@ input:not([type='checkbox']) {
 .comparison { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left; font-size: .86rem; }
 .comparison caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
 .comparison th, .comparison td { border-top: 1px solid var(--line); padding: 6px 6px 6px 0; }
+.counter-slip { margin-top: 16px; border: 1px solid #cfc4af; background: var(--paper); padding: clamp(14px, 3vw, 24px); line-height: 1.45; }
+.counter-slip [lang='hi'] { font-family: 'Noto Sans Devanagari', 'DM Sans', sans-serif; line-height: 1.55; }
+.counter-slip header { border-bottom: 2px solid currentColor; padding-bottom: 7px; }
+.slip-brand { font-size: .83rem; font-weight: 700; }
+.counter-slip h3 { font: 2.25rem/1.25 var(--serif); margin: 0; }
+.counter-slip h3 span { font-size: .58em; display: inline-block; margin-inline-start: .35rem; }
+.slip-languages { display: grid; gap: 12px 22px; margin-block: 13px; }
+.counter-slip h4 { margin: 0 0 5px; }
+.slip-languages p + p { margin-top: 8px; }
+.slip-names { border-block: 1px solid currentColor; margin: 0 0 13px; padding-block: 8px; }
+.slip-names dt { font-size: .92em; font-weight: 700; }
+.slip-names span, .slip-citation-heading span { margin-inline-start: .35rem; }
+.slip-names dd { margin: 0; font-size: 1.1em; white-space: pre-wrap; }
+.slip-names dd + dt { margin-top: 6px; }
+.slip-rule { margin-bottom: 5px; }
+.slip-references { margin: 7px 0 0; padding-left: 1.2em; font-size: .85em; }
+.slip-references li + li { margin-top: 5px; }
+.slip-references a { display: block; }
 .footer { padding-block: 15px 24px; border-top: 1px solid #bdb39f; color: var(--subtle); font-size: .8rem; }
 .footer span { margin-inline: .35em; color: var(--accent); }
 
@@ -144,4 +171,22 @@ input:not([type='checkbox']) {
   .masthead-note { text-align: right; letter-spacing: 0; }
   .intro h1 { font-size: 3.8rem; }
   .paired { grid-template-columns: 1fr; gap: 8px; }
+}
+
+@page { size: A4; margin: 15mm; }
+@media print {
+  body:has(.counter-slip) .masthead,
+  body:has(.counter-slip) .intro,
+  body:has(.counter-slip) .case-form,
+  body:has(.counter-slip) .footer,
+  body:has(.counter-slip) .results > :not(.slip-panel),
+  .slip-controls { display: none; }
+
+  body:has(.counter-slip) { background: #fff; color: #000; }
+  body:has(.counter-slip) .layout { display: block; width: auto; margin: 0; padding: 0; }
+  body:has(.counter-slip) .worksheet,
+  body:has(.counter-slip) .results { border: 0; box-shadow: none; background: none; padding: 0; }
+  .counter-slip { font-size: 11pt; margin: 0; border: 0; background: none; padding: 0; }
+  .slip-languages { grid-template-columns: 1fr 1fr; }
+  .slip-references a { color: inherit; text-decoration: none; }
 }
