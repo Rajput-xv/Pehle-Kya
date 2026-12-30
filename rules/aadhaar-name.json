@@ -1,0 +1,39 @@
+{
+  "id": "aadhaar-name-passport-surname-spelling",
+  "target": "aadhaar",
+  "fields": ["name"],
+  "proof": "passport",
+  "conditions": ["adultResident", "validOwnOriginalIndianPassport", "ordinarySurnameSpellingOnly"],
+  "limit": { "key": "aadhaarName", "maximum": 2, "cost": 1 },
+  "office": "Aadhaar Enrolment Centre or Aadhaar Seva Kendra",
+  "carry": ["Original, currently valid Indian passport showing the correct name", "Your Aadhaar"],
+  "status": "VERIFIED",
+  "citation": "UIDAI supporting documents, List IV, item 1 (proof of identity)",
+  "source_url": "https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf#page=9",
+  "checked_on": "2026-12-30",
+  "prerequisites": [
+    {
+      "status": "VERIFIED",
+      "citation": "UIDAI Name and Gender Update SOP, §1, item 1 (minor surname edits and two-update limit)",
+      "source_url": "https://uidai.gov.in/images/SOP_28.10.2021-Name_And_Gender_UpdateRequest_under_Exception_Handling_Process.pdf#page=1",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "status": "VERIFIED",
+      "citation": "UIDAI Aadhaar Handbook for Residents, §§2.3, 3.1, 3.5–3.6 (centre, documents, limits and exception review)",
+      "source_url": "https://www.uidai.gov.in/images/LR_Aadhaar_Handbook_2026.pdf#page=17",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "status": "UNVERIFIED",
+      "citation": "UIDAI Name Update SOP, 18 September 2026",
+      "source_url": "https://backend.uidai.gov.in/get/files/media/document/2026-09/SoP-for-Name-Update-dt-18Sep2026.pdf",
+      "checked_on": null,
+      "evidence_needed": "Please share the relevant official text and URL for the current minor surname spelling rule. The September 2026 SOP is a scan whose relevant provisions could not be checked."
+    }
+  ],
+  "limit_contact": {
+    "office": "UIDAI Regional Office",
+    "phone": "1947"
+  }
+}
