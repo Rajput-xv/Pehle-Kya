@@ -25,6 +25,7 @@ test('keeps entries local while solving, previewing, printing and opening citati
   expect(new URL(baseURL).pathname).toBe('/Pehle-Kya/')
   const staticUrls = new Set([
     baseURL,
+    new URL('pehle-kya.svg', baseURL).href,
     ...readdirSync('dist/assets')
       .filter(file => /\.(css|js|woff2?)$/.test(file))
       .map(file => new URL(`assets/${file}`, baseURL).href),
@@ -115,6 +116,11 @@ test('keeps entries local while solving, previewing, printing and opening citati
       clickedSource = undefined
     }
     expect(officialRequests).toEqual(requestUrls)
+    await expect(page.locator('iframe')).toHaveCount(0)
+    clickedSource = 'https://github.com/sponsors/Rajput-xv/button'
+    await page.getByRole('button', { name: /Show GitHub Sponsor/ }).click()
+    await expect(page.frameLocator('iframe').getByText('Intercepted official citation')).toBeVisible()
+    expect(officialRequests).toEqual([...requestUrls, clickedSource])
     await expect(page).toHaveURL(baseURL)
   } finally {
     expect(violations).toEqual([])
