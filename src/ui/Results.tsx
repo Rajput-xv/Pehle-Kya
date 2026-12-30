@@ -1,29 +1,32 @@
-import { useEffect, useRef } from 'react'
-import { documentIds, documents, type CaseInput, type CaseResult } from '../planner/case'
+import { Language, useCopy, hindiEvidence } from './language'
+import { useContext, useEffect, useRef } from 'react'
+import { documentIds, type CaseInput, type CaseResult } from '../planner/case'
 import CounterSlip from './CounterSlip'
 import { aadhaarNameRule, type Evidence } from '../planner/rules'
 import type { Move, SearchState } from '../planner/solver'
 
 export function OfficialSource({ source }: { source: Evidence }) {
+  const t = useCopy()
   return (
     <>
-      <a href={source.source_url} target="_blank" rel="noopener noreferrer">{source.citation}</a>
-      {source.status === 'VERIFIED' && <span className="checked">Checked <time dateTime={source.checked_on}>{source.checked_on}</time></span>}
+      <a lang="en" href={source.source_url} target="_blank" rel="noopener noreferrer">{source.citation}</a>
+      {source.status === 'VERIFIED' && <span className="checked">{t.checked} <time dateTime={source.checked_on}>{source.checked_on}</time></span>}
     </>
   )
 }
 
 function Comparison({ state }: { state: SearchState }) {
+  const t = useCopy()
   return (
     <table className="comparison">
-      <caption>Details as entered</caption>
-      <thead><tr><th scope="col">Record</th><th scope="col">Name</th><th scope="col">Date of birth</th></tr></thead>
+      <caption>{t.details}</caption>
+      <thead><tr><th scope="col">{t.record}</th><th scope="col">{t.name}</th><th scope="col">{t.dob}</th></tr></thead>
       <tbody>
         {documentIds.filter(id => Object.hasOwn(state.matching, id)).map(id => (
           <tr key={id}>
-            <th scope="row">{documents[id]}</th>
-            <td>{state.matching[id].includes('name') ? 'Matches' : 'Differs'}</td>
-            <td>{state.matching[id].includes('dob') ? 'Matches' : 'Differs'}</td>
+            <th scope="row">{t.documents[id]}</th>
+            <td>{state.matching[id].includes('name') ? t.matches : t.differs}</td>
+            <td>{state.matching[id].includes('dob') ? t.matches : t.differs}</td>
           </tr>
         ))}
       </tbody>
@@ -32,17 +35,19 @@ function Comparison({ state }: { state: SearchState }) {
 }
 
 function Step({ move }: { move: Move }) {
+  const t = useCopy()
+  const hindi = useContext(Language) === 'hi'
   const { rule, before } = move
   const lastUpdate = rule.limit?.maximum === 2 && before.used[rule.limit.key] === 1
   return (
     <li className="step">
-      <h3>Correct the spelling on Aadhaar</h3>
+      <h3>{t.step}</h3>
       <dl>
-        <dt>Office</dt><dd>{rule.office}</dd>
-        <dt>Carry</dt><dd><ul>{rule.carry.map(item => <li key={item}>{item}</li>)}</ul></dd>
+        <dt>{t.office}</dt><dd>{hindi ? 'आधार नामांकन केंद्र या आधार सेवा केंद्र' : rule.office}</dd>
+        <dt>{t.carry}</dt><dd><ul>{(hindi ? ['सही नाम वाला मूल और वैध भारतीय पासपोर्ट', 'अपना आधार'] : rule.carry).map(item => <li key={item}>{item}</li>)}</ul></dd>
       </dl>
-      {lastUpdate && <p className="warning">You have one name update left. Check the spelling before you submit.</p>}
-      <ul className="sources" aria-label="Official sources">
+      {lastUpdate && <p className="warning">{t.last}</p>}
+      <ul className="sources" aria-label={t.sources}>
         {[rule, ...rule.prerequisites].map(source => (
           <li key={source.source_url}><OfficialSource source={source} /></li>
         ))}
@@ -52,6 +57,8 @@ function Step({ move }: { move: Move }) {
 }
 
 export default function Results({ result, input }: { result: CaseResult; input: CaseInput }) {
+  const t = useCopy()
+  const hindi = useContext(Language) === 'hi'
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [result])
   const { outcome, state } = result
@@ -60,14 +67,16 @@ export default function Results({ result, input }: { result: CaseResult; input: 
   function content() {
     switch (outcome.kind) {
       case 'already-correct':
-        return <p>All the records you entered match. You have zero corrections to make.</p>
+        return <p>{t.done}</p>
       case 'incomplete':
       case 'blocked':
-        return <p>{outcome.message}</p>
+        return <p>{t[outcome.message]}</p>
       case 'limit':
         return (
           <>
-            <p>You’ve used both ordinary Aadhaar name updates. Call UIDAI on {outcome.contact.phone} for guidance on exception review by the {outcome.contact.office}.</p>
+            <p>{hindi
+              ? <>आधार में नाम बदलने के दोनों सामान्य मौके इस्तेमाल हो चुके हैं। क्षेत्रीय कार्यालय में अपवाद की समीक्षा के बारे में जानने के लिए UIDAI को {outcome.contact.phone} पर कॉल करें।</>
+              : <>You’ve used both ordinary Aadhaar name updates. Call UIDAI on {outcome.contact.phone} for guidance on exception review by the {outcome.contact.office}.</>}</p>
             <ul className="sources">
               {aadhaarNameRule.prerequisites.filter(source => source.citation.includes('Handbook')).map(source => (
                 <li key={source.source_url}><OfficialSource source={source} /></li>
@@ -78,20 +87,20 @@ export default function Results({ result, input }: { result: CaseResult; input: 
       case 'missing-evidence':
         return (
           <>
-            <p>There’s no verified order for every correction you entered. Please share the relevant official text and URL with the project maintainer if you have them.</p>
+            <p>{t.missing}</p>
             <ul className="sources">
               {outcome.evidence.map(source => (
-                <li key={source.source_url}><OfficialSource source={source} /><p>{source.evidence_needed}</p></li>
+                <li key={source.source_url}><OfficialSource source={source} /><p>{hindi ? hindiEvidence(source) : source.evidence_needed}</p></li>
               ))}
             </ul>
           </>
         )
       case 'unreachable':
-        return <p>No order works within the checked rules and the evidence you entered.</p>
+        return <p>{t.unreachable}</p>
       case 'path':
         return (
           <>
-            <p>{outcome.moves.length === 1 ? 'One visit is enough under the checked rules.' : `${outcome.moves.length} visits under the checked rules.`}</p>
+            <p>{outcome.moves.length === 1 ? t.once : hindi ? `${outcome.moves.length} बार जाना होगा।` : `${outcome.moves.length} visits under the checked rules.`}</p>
             <ol className="steps">{outcome.moves.map(move => <Step key={move.rule.id} move={move} />)}</ol>
           </>
         )
@@ -100,7 +109,7 @@ export default function Results({ result, input }: { result: CaseResult; input: 
 
   return (
     <section className="results" aria-labelledby="result-heading">
-      <h2 id="result-heading" tabIndex={-1} ref={heading}>Your correction order</h2>
+      <h2 id="result-heading" tabIndex={-1} ref={heading}>{t.order}</h2>
       {content()}
       {state && <Comparison state={state} />}
       {slipMove && input.printed.aadhaar && (
