@@ -5,8 +5,9 @@ test('the rule catalog identifies its sources and only enables the supported mov
   expect(new Set(rules.map(({ id }) => id)).size).toBe(rules.length)
   expect(rules.filter(({ status }) => status === 'VERIFIED').map(({ id }) => id))
     .toEqual(['aadhaar-name-passport-surname-spelling'])
-  expect(rules.some(rule => rule.status === 'VERIFIED'
-    && rule.prerequisites.every(source => source.status === 'VERIFIED'))).toBe(false)
+  const ready = rules.filter(rule => rule.status === 'VERIFIED'
+    && rule.prerequisites.every(source => source.status === 'VERIFIED'))
+  expect(ready.map(({ id }) => id)).toEqual(['aadhaar-name-passport-surname-spelling'])
 
   for (const rule of rules) {
     const evidence = rule.status === 'VERIFIED' ? [rule, ...rule.prerequisites] : [rule]

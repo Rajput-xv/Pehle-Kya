@@ -14,8 +14,8 @@
   "prerequisites": [
     {
       "status": "VERIFIED",
-      "citation": "UIDAI Name and Gender Update SOP, §1, item 1 (minor surname edits and two-update limit)",
-      "source_url": "https://uidai.gov.in/images/SOP_28.10.2021-Name_And_Gender_UpdateRequest_under_Exception_Handling_Process.pdf#page=1",
+      "citation": "UIDAI Name Update SOP, 18 September 2026, Annexure A, item 1(d), p. 3 (minor English spelling correction with similar pronunciation)",
+      "source_url": "https://backend.uidai.gov.in/get/files/media/document/2026-09/SoP-for-Name-Update-dt-18Sep2026.pdf#page=3",
       "checked_on": "2026-12-30"
     },
     {
@@ -23,13 +23,6 @@
       "citation": "UIDAI Aadhaar Handbook for Residents, §§2.3, 3.1, 3.5–3.6 (centre, documents, limits and exception review)",
       "source_url": "https://www.uidai.gov.in/images/LR_Aadhaar_Handbook_2026.pdf#page=17",
       "checked_on": "2026-12-30"
-    },
-    {
-      "status": "UNVERIFIED",
-      "citation": "UIDAI Name Update SOP, 18 September 2026",
-      "source_url": "https://backend.uidai.gov.in/get/files/media/document/2026-09/SoP-for-Name-Update-dt-18Sep2026.pdf",
-      "checked_on": null,
-      "evidence_needed": "Please share the relevant official text and URL for the current minor surname spelling rule. The September 2026 SOP is a scan whose relevant provisions could not be checked."
     }
   ],
   "limit_contact": {
