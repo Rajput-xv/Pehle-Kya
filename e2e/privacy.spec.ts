@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import type { Rule } from '../src/rules'
+import type { Rule } from '../src/planner/rules'
 
 const correctName = 'Zevon Testlayne'
 const aadhaarName = 'Zevon Testlane'
@@ -25,6 +25,7 @@ test('keeps entries local while solving, previewing, printing and opening citati
   expect(new URL(baseURL).pathname).toBe('/Pehle-Kya/')
   const staticUrls = new Set([
     baseURL,
+    new URL('pehle-kya.svg', baseURL).href,
     ...readdirSync('dist/assets')
       .filter(file => /\.(css|js|woff2?)$/.test(file))
       .map(file => new URL(`assets/${file}`, baseURL).href),
@@ -83,6 +84,15 @@ test('keeps entries local while solving, previewing, printing and opening citati
     await expect(slip.getByRole('heading', { name: 'Aadhaar surname spelling correction' })).toBeVisible()
     await expect(slip.getByRole('heading', { name: 'आधार में उपनाम की वर्तनी में सुधार' })).toBeVisible()
 
+    await page.getByRole('button', { name: 'हिन्दी' }).press('Enter')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'hi-IN')
+    await expect(page.getByText('नाम बदलने का एक ही मौका बचा है।', { exact: false })).toBeVisible()
+    await expect(page.locator('[name=intended-name]')).toHaveValue(correctName)
+    await expect(slip).toBeVisible()
+    await expect(page.getByRole('button', { name: 'पर्ची प्रिंट करें' })).toBeVisible()
+    await page.getByRole('button', { name: 'English' }).press('Space')
+    await expect(page.locator('html')).toHaveAttribute('lang', 'en-IN')
+
     const officialLinks = page.getByRole('link')
     await expect(officialLinks).toHaveCount(sourceUrls.length * 2)
     for (let index = 0; index < sourceUrls.length * 2; index++) {
@@ -115,8 +125,33 @@ test('keeps entries local while solving, previewing, printing and opening citati
       clickedSource = undefined
     }
     expect(officialRequests).toEqual(requestUrls)
+    await expect(page.locator('iframe')).toHaveCount(0)
+    clickedSource = 'https://github.com/sponsors/Rajput-xv/button'
+    await page.getByRole('button', { name: /Show GitHub Sponsor/ }).click()
+    await expect(page.frameLocator('iframe').getByText('Intercepted official citation')).toBeVisible()
+    expect(officialRequests).toEqual([...requestUrls, clickedSource])
     await expect(page).toHaveURL(baseURL)
   } finally {
     expect(violations).toEqual([])
   }
+})
+
+test('Hindi works on a narrow screen and preserves the form across switches', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 800 })
+  await page.goto('./')
+  const hindi = page.getByRole('button', { name: 'हिन्दी' })
+  await hindi.click()
+  await expect(hindi).toHaveAttribute('aria-pressed', 'true')
+  await page.getByText('पैन, दसवीं का प्रमाणपत्र और बैंक खाता').click()
+  await page.getByLabel('पूरा नाम').first().fill(correctName)
+  await page.locator('[name=intended-dob]').fill(dob)
+  await page.locator('[name=pan-name]').fill(aadhaarName)
+  await page.locator('[name=pan-dob]').fill(dob)
+  await page.getByRole('button', { name: 'मिलान करें' }).click()
+  await expect(page.getByText(/पैन में सुधार के लिए/)).toBeVisible()
+  await page.evaluate(() => document.fonts.ready)
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360)
+  await page.getByRole('button', { name: 'English' }).click()
+  await expect(page.locator('[name=pan-name]')).toHaveValue(aadhaarName)
+  await expect(page.getByText(/There’s no verified order/)).toBeVisible()
 })

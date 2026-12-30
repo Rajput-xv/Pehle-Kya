@@ -1,3 +1,4 @@
+import { rules as catalog } from './rules'
 import * as fc from 'fast-check'
 import { describe, expect, it } from 'vitest'
 import type { Field, Rule } from './rules'
@@ -160,4 +161,10 @@ describe('shortestPath', () => {
     expect(outcome.kind === 'path' && outcome.moves.map(move => move.rule.id)).toEqual(['a', 'd'])
     expect(shortestPath(initial, ['third'], rules.slice(0, 2), confirmations)).toEqual({ kind: 'unreachable' })
   })
+})
+
+it('an unrelated unverified bank rule cannot explain an unreachable PAN goal', () => {
+  const bank = catalog.filter(rule => rule.target === 'bank')
+  const state = { matching: { pan: [], bank: [] }, used: {} }
+  expect(shortestPath(state, ['pan'], bank, new Set()).kind).toBe('unreachable')
 })
