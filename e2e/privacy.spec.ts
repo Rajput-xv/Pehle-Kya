@@ -1,6 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { expect, test } from '@playwright/test'
-import type { Rule } from '../src/rules'
+import type { Rule } from '../src/planner/rules'
 
 const correctName = 'Zevon Testlayne'
 const aadhaarName = 'Zevon Testlane'

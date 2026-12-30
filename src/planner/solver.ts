@@ -49,7 +49,10 @@ export function shortestPath(
   const ordered = [...rules].sort((a, b) => a.id < b.id ? -1 : a.id > b.id ? 1 : 0)
   const queue: SearchNode[] = [{ state: initial }]
   const seen = new Set([stateKey(initial)])
-  const missing = new Map<string, MissingEvidence>()
+  const gapsByTarget = new Map<string, MissingEvidence[]>()
+  function remember(target: string, evidence: MissingEvidence[]) {
+    gapsByTarget.set(target, [...(gapsByTarget.get(target) ?? []), ...evidence])
+  }
 
   for (let index = 0; index < queue.length; index++) {
     const node = queue[index]
@@ -60,7 +63,7 @@ export function shortestPath(
       if (isCorrect(matches)) continue
       if (!rule.fields.some(field => !matches.includes(field))) continue
       if (rule.status === 'UNVERIFIED') {
-        missing.set(rule.source_url, rule)
+        remember(rule.target, [rule])
         continue
       }
 
@@ -79,7 +82,7 @@ export function shortestPath(
 
       const gaps = rule.prerequisites.filter(source => source.status === 'UNVERIFIED')
       if (gaps.length) {
-        for (const source of gaps) missing.set(source.source_url, source)
+        remember(rule.target, gaps)
         continue
       }
 
@@ -94,6 +97,16 @@ export function shortestPath(
     }
   }
 
+  // Follow only unresolved goals and the proofs they depend on.
+  const needed = new Set(goals)
+  const missing = new Map<string, MissingEvidence>()
+  for (const target of needed) {
+    if (queue.some(node => isCorrect(node.state.matching[target]))) continue
+    for (const evidence of gapsByTarget.get(target) ?? []) missing.set(evidence.source_url, evidence)
+    for (const rule of ordered) {
+      if (rule.status === 'VERIFIED' && rule.target === target) needed.add(rule.proof)
+    }
+  }
   return missing.size
     ? { kind: 'missing-evidence', evidence: [...missing.values()] }
     : { kind: 'unreachable' }

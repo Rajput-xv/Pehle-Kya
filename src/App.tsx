@@ -1,7 +1,7 @@
 import { useState } from 'react'
-import CaseForm from './CaseForm'
-import { assessCase, type CaseInput, type CaseResult } from './case'
-import Results from './Results'
+import CaseForm from './ui/CaseForm'
+import { assessCase, type CaseInput, type CaseResult } from './planner/case'
+import Results from './ui/Results'
 
 export default function App() {
   const [report, setReport] = useState<{ result: CaseResult; input: CaseInput }>()

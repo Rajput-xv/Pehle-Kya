@@ -1,5 +1,5 @@
 import type { FormEvent } from 'react'
-import { confirmations, documentIds, documents, type CaseInput, type Confirmation } from './case'
+import { confirmations, documentIds, documents, type CaseInput, type Confirmation } from '../planner/case'
 
 type Props = {
   onCheck: (input: CaseInput) => void

@@ -1,8 +1,8 @@
 import { useEffect, useRef } from 'react'
-import { documentIds, documents, type CaseInput, type CaseResult } from './case'
+import { documentIds, documents, type CaseInput, type CaseResult } from '../planner/case'
 import CounterSlip from './CounterSlip'
-import { aadhaarNameRule, type Evidence } from './rules'
-import type { Move, SearchState } from './solver'
+import { aadhaarNameRule, type Evidence } from '../planner/rules'
+import type { Move, SearchState } from '../planner/solver'
 
 export function OfficialSource({ source }: { source: Evidence }) {
   return (

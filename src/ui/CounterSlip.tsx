@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import type { Move } from './solver'
+import type { Move } from '../planner/solver'
 
 export default function CounterSlip({ move, printedName, correctName }: {
   move: Move

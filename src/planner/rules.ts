@@ -1,5 +1,5 @@
-import aadhaarName from '../rules/aadhaar-name.json'
-import unverified from '../rules/unverified.json'
+import aadhaarName from '../../rules/aadhaar-name.json'
+import unverified from '../../rules/unverified.json'
 
 export type Field = 'name' | 'dob'
 export type Evidence = {

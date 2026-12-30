@@ -31,3 +31,18 @@ test('matching records require no moves and an unsupported PAN discrepancy needs
   expect(assessCase({ ...input, printed: { passport: intended } }).outcome.kind).toBe('already-correct')
   expect(assessCase({ ...input, printed: { pan: { ...intended, name: 'Mira Sharrma' } } }).outcome.kind).toBe('missing-evidence')
 })
+
+test.each([['2020-01-01', 'blocked'], ['2099-01-01', 'incomplete']])(
+  'an adult declaration cannot override DOB %s', (dob, kind) => {
+    const passport = { ...intended, dob }
+    const aadhaar = { name: 'Mira Sharrma', dob }
+    expect(assessCase({ ...input, intended: passport, printed: { aadhaar, passport } },
+      '2026-12-30').outcome.kind).toBe(kind)
+  },
+)
+
+test('only ask for evidence for the unresolved PAN', () => {
+  const pan = { ...intended, name: 'Mira Sharama' }
+  const { outcome } = assessCase({ ...input, printed: { ...input.printed, pan } })
+  expect(outcome).toMatchObject({ kind: 'missing-evidence', evidence: [{ target: 'pan' }] })
+})
