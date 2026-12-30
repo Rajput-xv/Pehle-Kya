@@ -3,6 +3,27 @@ import CaseForm from './ui/CaseForm'
 import { assessCase, type CaseInput, type CaseResult } from './planner/case'
 import Results from './ui/Results'
 
+function SponsorButton() {
+  const [show, setShow] = useState(false)
+  if (!show) {
+    return (
+      <button className="text-button" onClick={() => setShow(true)}>
+        ♡ Show GitHub Sponsor button
+      </button>
+    )
+  }
+  return (
+    <iframe
+      src="https://github.com/sponsors/Rajput-xv/button"
+      title="Sponsor Rajput-xv"
+      referrerPolicy="no-referrer"
+      height="32"
+      width="114"
+      style={{ border: 0, borderRadius: 6 }}
+    />
+  )
+}
+
 export default function App() {
   const [report, setReport] = useState<{ result: CaseResult; input: CaseInput }>()
 
@@ -36,7 +57,10 @@ export default function App() {
           {report && <Results result={report.result} input={report.input} />}
         </div>
       </main>
-      <footer className="shell footer">Pehle Kya? <span aria-hidden="true">/</span> Document correction planner for India</footer>
+      <footer className="shell footer">
+        <div>Pehle Kya? <span aria-hidden="true">/</span> Built by Yash Verma</div>
+        <SponsorButton />
+      </footer>
     </div>
   )
 }
