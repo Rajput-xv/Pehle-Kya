@@ -15,7 +15,7 @@ Pehle Kya? compares the names and dates of birth on Aadhaar, PAN, passport, Clas
 3. Enter one prior name update. For this example, select all three confirmations.
 4. Check the warning and official sources. Preview the Hindi and English Counter Slip.
 
-Entries stay in the browser tab. Never enter document or account numbers. Opening an official citation takes you to that site without attaching your entries.
+Entries stay in the browser tab. Never enter document or account numbers. Opening an official citation takes you to that site without attaching your entries. The optional Sponsor button contacts GitHub only when you choose to show it.
 
 ## Run locally
 

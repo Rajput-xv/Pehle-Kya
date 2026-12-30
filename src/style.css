@@ -155,7 +155,17 @@ input:not([type='checkbox']) {
 .slip-references { margin: 7px 0 0; padding-left: 1.2em; font-size: .85em; }
 .slip-references li + li { margin-top: 5px; }
 .slip-references a { display: block; }
-.footer { padding-block: 15px 24px; border-top: 1px solid #bdb39f; color: var(--subtle); font-size: .8rem; }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 15px 24px;
+  border-top: 1px solid #bdb39f;
+  color: var(--subtle);
+  font-size: .85rem;
+}
 .footer span { margin-inline: .35em; color: var(--accent); }
 
 @media (max-width: 780px) {
