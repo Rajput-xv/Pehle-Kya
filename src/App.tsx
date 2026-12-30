@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import CaseForm from './CaseForm'
 import { assessCase, type CaseInput, type CaseResult } from './case'
+import Results from './Results'
 
 export default function App() {
   const [result, setResult] = useState<CaseResult>()
@@ -32,9 +33,7 @@ export default function App() {
         </aside>
         <div className="worksheet">
           <CaseForm onCheck={check} onEdit={() => setResult(undefined)} />
-          <div role="status">
-            {result && <p className="hint">Records checked.</p>}
-          </div>
+          {result && <Results result={result} />}
         </div>
       </main>
       <footer className="shell footer">Pehle Kya? <span aria-hidden="true">/</span> Document correction planner for India</footer>

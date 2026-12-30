@@ -111,6 +111,23 @@ input:not([type='checkbox']) {
 .primary span { margin-left: 8px; }
 .primary:hover { background: #345543; }
 .text-button { color: var(--forest); border: 0; background: none; padding: 9px 5px; text-decoration: underline; text-underline-offset: .2em; }
+.results { border-top: 3px double #cfc4af; padding: clamp(20px, 4vw, 41px); background: #f8f2e6; overflow-wrap: anywhere; }
+.results > h2 { font: 2.6rem/1 var(--serif); margin-bottom: 12px; }
+.steps { margin: 18px 0; padding-left: 1.55rem; }
+.step { padding-left: .35rem; }
+.step::marker { color: var(--accent); font-weight: 700; }
+.step h3 { font-size: 1.04rem; margin: 0 0 8px; }
+.step dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 4px 12px; margin: 0; }
+.step dt { font-weight: 700; }
+.step dd { margin: 0; }
+.step dd ul { margin: 0; padding-left: 1.1rem; }
+.warning { border-left: 3px solid var(--accent); padding-left: .75rem; margin-top: 14px; font-weight: 700; }
+.sources { padding-left: 1.1rem; margin: 14px 0 0; font-size: .86rem; }
+.sources li + li { margin-top: 7px; }
+.checked { display: block; color: var(--subtle); }
+.comparison { width: 100%; border-collapse: collapse; margin-top: 20px; text-align: left; font-size: .86rem; }
+.comparison caption { text-align: left; font-weight: 700; padding-bottom: 6px; }
+.comparison th, .comparison td { border-top: 1px solid var(--line); padding: 6px 6px 6px 0; }
 .footer { padding-block: 15px 24px; border-top: 1px solid #bdb39f; color: var(--subtle); font-size: .8rem; }
 .footer span { margin-inline: .35em; color: var(--accent); }
 
