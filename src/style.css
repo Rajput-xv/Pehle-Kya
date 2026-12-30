@@ -63,7 +63,33 @@ a { color: var(--accent); text-underline-offset: .18em; }
 .masthead .shell { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 65px; }
 .wordmark { font: 2rem/1 var(--serif); white-space: nowrap; }
 .wordmark span { color: #f4aa79; }
-.masthead-note { font-size: .77rem; letter-spacing: .07em; }
+.languages {
+  display: flex;
+  padding: 3px;
+  border: 1px solid #ffffff66;
+  border-radius: 24px;
+}
+.languages button {
+  padding: 0 13px;
+  min-height: 36px;
+  border: 0;
+  border-radius: 22px;
+  background: transparent;
+  color: inherit;
+  font-size: .92rem;
+  font-weight: 600;
+}
+.languages button[aria-pressed=true] { background: var(--paper); color: var(--forest); }
+.languages button:focus-visible { outline-color: #f4aa79; }
+.languages [lang=hi], html:lang(hi) body { font-family: 'DM Sans', 'Noto Sans Devanagari', sans-serif; }
+html:lang(hi) .intro h1, html:lang(hi) .form-section h2, html:lang(hi) .results > h2 {
+  font-family: 'Noto Sans Devanagari', sans-serif;
+  font-weight: 600;
+  line-height: 1.32;
+  font-size: 1.5rem;
+}
+html:lang(hi) .intro h1 { font-size: clamp(2.6rem, 5vw, 4.5rem); }
+html:lang(hi) .intro h1 em { font-style: normal; font-weight: inherit; }
 
 .layout {
   display: grid;
@@ -155,7 +181,17 @@ input:not([type='checkbox']) {
 .slip-references { margin: 7px 0 0; padding-left: 1.2em; font-size: .85em; }
 .slip-references li + li { margin-top: 5px; }
 .slip-references a { display: block; }
-.footer { padding-block: 15px 24px; border-top: 1px solid #bdb39f; color: var(--subtle); font-size: .8rem; }
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding-block: 15px 24px;
+  border-top: 1px solid #bdb39f;
+  color: var(--subtle);
+  font-size: .85rem;
+}
 .footer span { margin-inline: .35em; color: var(--accent); }
 
 @media (max-width: 780px) {
@@ -168,7 +204,7 @@ input:not([type='checkbox']) {
 @media (max-width: 420px) {
   .shell { width: calc(100% - 32px); }
   .masthead .shell { min-height: 60px; }
-  .masthead-note { text-align: right; letter-spacing: 0; }
+  .languages button { padding-inline: 10px; }
   .intro h1 { font-size: 3.8rem; }
   .paired { grid-template-columns: 1fr; gap: 8px; }
 }
