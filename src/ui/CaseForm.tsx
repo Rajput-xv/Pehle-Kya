@@ -1,5 +1,6 @@
+import { useCopy } from './language'
 import type { FormEvent } from 'react'
-import { confirmations, documentIds, documents, type CaseInput, type Confirmation } from '../planner/case'
+import { documentIds, type CaseInput, type Confirmation } from '../planner/case'
 
 type Props = {
   onCheck: (input: CaseInput) => void
@@ -11,16 +12,17 @@ function DetailsFields({ id, title, required = false }: {
   title: string
   required?: boolean
 }) {
+  const t = useCopy()
   return (
     <fieldset className="details-fields">
       <legend>{title}</legend>
       <div className="paired">
         <label>
-          Full name
+          {t.fullName}
           <input name={`${id}-name`} type="text" required={required} maxLength={120} spellCheck={false} />
         </label>
         <label>
-          Date of birth
+          {t.dob}
           <input name={`${id}-dob`} type="date" required={required} min="0001-01-01" max="9999-12-31" />
         </label>
       </div>
@@ -29,6 +31,9 @@ function DetailsFields({ id, title, required = false }: {
 }
 
 export default function CaseForm({ onCheck, onEdit }: Props) {
+  const t = useCopy()
+  const { documents, confirmations } = t
+
   function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     const data = new FormData(event.currentTarget)
@@ -46,17 +51,17 @@ export default function CaseForm({ onCheck, onEdit }: Props) {
   return (
     <form className="case-form" autoComplete="off" onSubmit={submit} onInput={onEdit} onReset={onEdit}>
       <section className="form-section">
-        <h2>What should the records say?</h2>
-        <DetailsFields id="intended" title="Correct details" required />
+        <h2>{t.intended}</h2>
+        <DetailsFields id="intended" title={t.correct} required />
       </section>
 
       <section className="form-section">
-        <h2>What’s printed now?</h2>
-        <p className="hint">Copy the English names and dates as printed. Leave a record blank to skip it.</p>
+        <h2>{t.printed}</h2>
+        <p className="hint">{t.hint}</p>
         <DetailsFields id="aadhaar" title={documents.aadhaar} />
         <DetailsFields id="passport" title={documents.passport} />
         <details className="other-records">
-          <summary>PAN, Class 10 certificate and bank account</summary>
+          <summary>{t.other}</summary>
           <DetailsFields id="pan" title={documents.pan} />
           <DetailsFields id="class10" title={documents.class10} />
           <DetailsFields id="bank" title={documents.bank} />
@@ -64,14 +69,14 @@ export default function CaseForm({ onCheck, onEdit }: Props) {
       </section>
 
       <section className="form-section">
-        <h2>Aadhaar spelling check</h2>
-        <p className="hint">Fill this section if you’re checking a surname spelling correction in Aadhaar.</p>
+        <h2>{t.check}</h2>
+        <p className="hint">{t.when}</p>
         <label className="count-field">
-          Counted Aadhaar name updates already used
+          {t.count}
           <input name="updates" type="text" inputMode="numeric" pattern="[0-9]+" maxLength={16} />
         </label>
         <fieldset className="checks">
-          <legend>Confirm all three for this route</legend>
+          <legend>{t.confirm}</legend>
           {(Object.keys(confirmations) as Confirmation[]).map(id => (
             <label key={id}>
               <input type="checkbox" name={id} />
@@ -82,8 +87,8 @@ export default function CaseForm({ onCheck, onEdit }: Props) {
       </section>
 
       <div className="actions">
-        <button type="submit" className="primary">Check my records <span aria-hidden="true">→</span></button>
-        <button type="reset" className="text-button">Clear entries</button>
+        <button type="submit" className="primary">{t.submit} <span aria-hidden="true">→</span></button>
+        <button type="reset" className="text-button">{t.clear}</button>
       </div>
     </form>
   )

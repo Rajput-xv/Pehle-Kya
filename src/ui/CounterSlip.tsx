@@ -1,3 +1,4 @@
+import { useCopy } from './language'
 import { useState } from 'react'
 import type { Move } from '../planner/solver'
 
@@ -6,6 +7,7 @@ export default function CounterSlip({ move, printedName, correctName }: {
   printedName: string
   correctName: string
 }) {
+  const t = useCopy()
   const [open, setOpen] = useState(false)
   const sources = [move.rule, ...move.rule.prerequisites]
 
@@ -18,12 +20,12 @@ export default function CounterSlip({ move, printedName, correctName }: {
     <div className="slip-panel">
       <div className="actions slip-controls">
         <button type="button" className="primary" aria-expanded={open} onClick={() => setOpen(!open)}>
-          {open ? 'Close Counter Slip' : 'Preview Counter Slip'}
+          {open ? t.close : t.open}
         </button>
-        {open && <button type="button" className="text-button" onClick={printSlip}>Print slip</button>}
+        {open && <button type="button" className="text-button" onClick={printSlip}>{t.print}</button>}
       </div>
       {open && (
-        <article className="counter-slip" aria-labelledby="slip-title">
+        <article lang="en" className="counter-slip" aria-labelledby="slip-title">
           <header>
             <p className="slip-brand">Pehle Kya?</p>
             <h3 id="slip-title">Counter Slip <span lang="hi">काउंटर पर्ची</span></h3>
@@ -32,7 +34,7 @@ export default function CounterSlip({ move, printedName, correctName }: {
             <div>
               <h4>Aadhaar surname spelling correction</h4>
               <p>Please correct the English spelling of my surname in Aadhaar to match my passport. Both spellings have the same pronunciation.</p>
-              <p><strong>Office</strong><br />{move.rule.office}</p>
+              <p><strong>{t.office}</strong><br />{move.rule.office}</p>
               <p><strong>Presented for verification</strong><br />Original, currently valid Indian passport as proof of identity, and my Aadhaar.</p>
             </div>
             <div lang="hi">

@@ -27,8 +27,7 @@ export type CaseInput = {
 
 type CaseOutcome =
   | Outcome
-  | { kind: 'incomplete'; message: string }
-  | { kind: 'blocked'; message: string }
+  | { kind: 'incomplete' | 'blocked'; message: 'invalid' | 'adult' | 'proof' | 'surname' | 'consent' | 'used' }
   | { kind: 'limit'; contact: NonNullable<typeof aadhaarNameRule.limit_contact> }
 export type CaseResult = { outcome: CaseOutcome; state?: SearchState }
 
@@ -43,7 +42,7 @@ export function assessCase({ intended, printed, updates, confirmed }: CaseInput,
 ): CaseResult {
   const goals = documentIds.filter(id => printed[id] !== undefined)
   if (!validDetails(intended, today) || goals.length === 0 || goals.some(id => !validDetails(printed[id]!, today))) {
-    return { outcome: { kind: 'incomplete', message: 'Enter a full name and a complete, valid date for each record you’ve added.' } }
+    return { outcome: { kind: 'incomplete', message: 'invalid' } }
   }
 
   const matching: Record<string, Field[]> = {}
@@ -62,10 +61,10 @@ export function assessCase({ intended, printed, updates, confirmed }: CaseInput,
   if (matching.aadhaar?.includes('dob') && !matching.aadhaar.includes('name')) {
     const eighteenthBirthday = String(Number(intended.dob.slice(0, 4)) + 18).padStart(4, '0') + intended.dob.slice(4)
     if (today < eighteenthBirthday) {
-      return { state, outcome: { kind: 'blocked', message: 'This spelling check is only for adults.' } }
+      return { state, outcome: { kind: 'blocked', message: 'adult' } }
     }
     if (!isCorrect(matching.passport)) {
-      return { state, outcome: { kind: 'blocked', message: 'This Aadhaar check needs an Indian passport with the exact intended name and date of birth.' } }
+      return { state, outcome: { kind: 'blocked', message: 'proof' } }
     }
     // The declaration identifies the surname. This separate check only rules out
     // changes outside the final word, punctuation and case-only differences.
@@ -73,13 +72,13 @@ export function assessCase({ intended, printed, updates, confirmed }: CaseInput,
     const oldParts = ordinaryPattern.exec(printed.aadhaar!.name.toLowerCase())
     const newParts = ordinaryPattern.exec(intended.name.toLowerCase())
     if (!oldParts || !newParts || oldParts[1] !== newParts[1] || oldParts[2] === newParts[2]) {
-      return { state, outcome: { kind: 'blocked', message: 'This check covers English spelling changes in the final word only. The spelling before it must match.' } }
+      return { state, outcome: { kind: 'blocked', message: 'surname' } }
     }
     if (!aadhaarNameRule.conditions.every(condition => confirmed.has(condition as Confirmation))) {
-      return { state, outcome: { kind: 'blocked', message: 'Check the three confirmations. This route needs all three.' } }
+      return { state, outcome: { kind: 'blocked', message: 'consent' } }
     }
     if (!hasCount) {
-      return { state, outcome: { kind: 'incomplete', message: 'Enter how many counted Aadhaar name updates you’ve already used.' } }
+      return { state, outcome: { kind: 'incomplete', message: 'used' } }
     }
     const { limit, limit_contact: contact } = aadhaarNameRule
     if (limit && contact && Number(updates) + limit.cost > limit.maximum) {
