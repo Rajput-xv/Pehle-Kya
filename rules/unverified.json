@@ -1,0 +1,62 @@
+[
+  {
+    "id": "aadhaar-update-faq",
+    "target": "aadhaar",
+    "fields": ["name", "dob"],
+    "status": "UNVERIFIED",
+    "citation": "UIDAI Enrolment & Update FAQ",
+    "source_url": "https://uidai.gov.in/hi/enrolment-and-update",
+    "checked_on": null,
+    "evidence_needed": "The relevant official FAQ text and URL. The scout could not open the page directly."
+  },
+  {
+    "id": "aadhaar-dob-correction",
+    "target": "aadhaar",
+    "fields": ["dob"],
+    "status": "UNVERIFIED",
+    "citation": "UIDAI supporting documents, List IV, DOB footnote",
+    "source_url": "https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf#page=9",
+    "checked_on": null,
+    "evidence_needed": "The current official text and URL for proof and eligibility in the particular DOB correction case."
+  },
+  {
+    "id": "pan-correction",
+    "target": "pan",
+    "fields": ["name", "dob"],
+    "status": "UNVERIFIED",
+    "citation": "Income Tax Department, PAN Form 93/94/95/96 FAQs",
+    "source_url": "https://wmstatic-prd.incometaxindia.gov.in/documents/d/guest/form-93-94-95-96-faqs",
+    "checked_on": null,
+    "evidence_needed": "Current official correction-specific proof requirements under the 2026 rules, with the URL."
+  },
+  {
+    "id": "passport-correction",
+    "target": "passport",
+    "fields": ["name", "dob"],
+    "status": "UNVERIFIED",
+    "citation": "Passport Manual, Chapter 3",
+    "source_url": "https://www.passportindia.gov.in/AppOnlineProject/pdf/Latest_Passport_Manual_for_disclosure_under_RTI_Act.pdf",
+    "checked_on": null,
+    "evidence_needed": "Current written proof requirements for the particular correction from the jurisdictional Passport Office, with the official URL."
+  },
+  {
+    "id": "class10-correction",
+    "target": "class10",
+    "fields": ["name", "dob"],
+    "status": "UNVERIFIED",
+    "citation": "CBSE Duplicate Documents & Correction in Particulars",
+    "source_url": "https://www.cbse.gov.in/cbsenew/exam_corr.html",
+    "checked_on": null,
+    "evidence_needed": "The issuing board’s operative deadline, accepted proof and procedure, with the official text and URL."
+  },
+  {
+    "id": "bank-correction",
+    "target": "bank",
+    "fields": ["name", "dob"],
+    "status": "UNVERIFIED",
+    "citation": "RBI KYC FAQ, Q24, Q25 and Q32",
+    "source_url": "https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/KYC09062025.pdf",
+    "checked_on": null,
+    "evidence_needed": "The account-holding bank’s specific correction instructions, accepted proof and handling office, with the official text and URL."
+  }
+]
