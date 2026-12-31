@@ -1,0 +1,32 @@
+{
+  "id": "aadhaar-name-passport-surname-spelling",
+  "target": "aadhaar",
+  "fields": ["name"],
+  "proof": "passport",
+  "conditions": ["adultResident", "validOwnOriginalIndianPassport", "ordinarySurnameSpellingOnly"],
+  "limit": { "key": "aadhaarName", "maximum": 2, "cost": 1 },
+  "office": "Aadhaar Enrolment Centre or Aadhaar Seva Kendra",
+  "carry": ["Original, currently valid Indian passport showing the correct name", "Your Aadhaar"],
+  "status": "VERIFIED",
+  "citation": "UIDAI supporting documents, List IV, item 1 (proof of identity)",
+  "source_url": "https://uidai.gov.in/images/commdoc/List_of_Supporting_Document_for_Aadhaar_Enrolment_and_Update.pdf#page=9",
+  "checked_on": "2026-12-30",
+  "prerequisites": [
+    {
+      "status": "VERIFIED",
+      "citation": "UIDAI Name Update SOP, 18 September 2026, Annexure A, item 1(d), p. 3 (minor English spelling correction with similar pronunciation)",
+      "source_url": "https://backend.uidai.gov.in/get/files/media/document/2026-09/SoP-for-Name-Update-dt-18Sep2026.pdf#page=3",
+      "checked_on": "2026-12-30"
+    },
+    {
+      "status": "VERIFIED",
+      "citation": "UIDAI Aadhaar Handbook for Residents, §§2.3, 3.1, 3.5–3.6 (centre, documents, limits and exception review)",
+      "source_url": "https://www.uidai.gov.in/images/LR_Aadhaar_Handbook_2026.pdf#page=17",
+      "checked_on": "2026-12-30"
+    }
+  ],
+  "limit_contact": {
+    "office": "UIDAI Regional Office",
+    "phone": "1947"
+  }
+}

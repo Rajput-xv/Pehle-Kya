@@ -1,3 +1,5 @@
+> **Current name procedure, checked 2026-12-30.** [UIDAI SOP signed 18 September 2026](https://backend.uidai.gov.in/get/files/media/document/2026-09/SoP-for-Name-Update-dt-18Sep2026.pdf) supersedes the 2021 name process on page 1. Read the older references below as historical only. Page 2 paragraphs 2–5 require spelling and sequence per proof and distinguish major identity changes. Annexure A item 1(d), page 3, accepts identity proof for minor English spelling corrections where pronunciation is similar. Confirm this explicitly. Page 5 treats marriage and divorce separately. Never infer eligibility from spelling distance. Items 1(a)–(c) cover some initials, additions and ordering changes, which this release excludes. Do not apply this evidence to DOB.
+
 # Aadhaar rule scout
 
 Checked on: 2026-12-30 (UTC)
