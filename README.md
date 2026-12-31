@@ -49,3 +49,7 @@ npm run test:e2e
 - `e2e/` checks network privacy in the production build.
 
 The app has no backend. The [five-person trial guide](docs/limits.md) uses fictional details.
+
+## License
+
+Pehle Kya? is available under the [MIT License](LICENSE).
