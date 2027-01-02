@@ -117,6 +117,7 @@ export default function Results({ result, input }: { result: CaseResult; input: 
                 <li key={source.source_url}><OfficialSource source={source} /><p>{evidenceHint(source, hindi)}</p></li>
               ))}
             </ul>
+            <p className="hint">{t.shareRule}</p>
           </>
         )
       case 'unreachable':
