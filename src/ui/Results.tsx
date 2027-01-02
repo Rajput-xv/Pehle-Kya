@@ -1,4 +1,4 @@
-import { Language, useCopy, hindiEvidence } from './language'
+import { Language, useCopy, evidenceHint } from './language'
 import { useContext, useEffect, useRef } from 'react'
 import { documentIds, type CaseInput, type CaseResult } from '../planner/case'
 import CounterSlip from './CounterSlip'
@@ -61,8 +61,17 @@ export default function Results({ result, input }: { result: CaseResult; input: 
   const hindi = useContext(Language) === 'hi'
   const heading = useRef<HTMLHeadingElement>(null)
   useEffect(() => { heading.current?.focus() }, [result])
-  const { outcome, state } = result
-  const slipMove = outcome.kind === 'path' ? outcome.moves.find(move => move.rule.id === aadhaarNameRule.id) : undefined
+  const { outcome, state, independentMove } = result
+  const slipMove = outcome.kind === 'path' ? outcome.moves.find(move => move.rule.id === aadhaarNameRule.id) : independentMove
+  const title = {
+    'already-correct': t.matched,
+    incomplete: t.incomplete,
+    blocked: t.blocked,
+    limit: t.limit,
+    'missing-evidence': independentMove ? t.partial : t.pending,
+    unreachable: t.pending,
+    path: t.order,
+  }[outcome.kind]
 
   function content() {
     switch (outcome.kind) {
@@ -70,7 +79,16 @@ export default function Results({ result, input }: { result: CaseResult; input: 
         return <p>{t.done}</p>
       case 'incomplete':
       case 'blocked':
-        return <p>{t[outcome.message]}</p>
+        if (outcome.message === 'record') {
+          const label = outcome.record === 'intended' ? t.correct : t.documents[outcome.record]
+          return <p><strong>{label}</strong> — {outcome.field === 'dob' ? t.needDob : t.needName}</p>
+        }
+        return (
+          <>
+            <p>{t[outcome.message]}</p>
+            {outcome.message === 'proof' && <OfficialSource source={aadhaarNameRule} />}
+          </>
+        )
       case 'limit':
         return (
           <>
@@ -87,10 +105,16 @@ export default function Results({ result, input }: { result: CaseResult; input: 
       case 'missing-evidence':
         return (
           <>
-            <p>{t.missing}</p>
+            {independentMove ? (
+              <>
+                <p>{t.separate}</p>
+                <ol className="steps"><Step move={independentMove} /></ol>
+                <h3>{t.pending}</h3>
+              </>
+            ) : <p>{t.missing}</p>}
             <ul className="sources">
               {outcome.evidence.map(source => (
-                <li key={source.source_url}><OfficialSource source={source} /><p>{hindi ? hindiEvidence(source) : source.evidence_needed}</p></li>
+                <li key={source.source_url}><OfficialSource source={source} /><p>{evidenceHint(source, hindi)}</p></li>
               ))}
             </ul>
           </>
@@ -109,11 +133,11 @@ export default function Results({ result, input }: { result: CaseResult; input: 
 
   return (
     <section className="results" aria-labelledby="result-heading">
-      <h2 id="result-heading" tabIndex={-1} ref={heading}>{t.order}</h2>
+      <h2 id="result-heading" tabIndex={-1} ref={heading}>{title}</h2>
       {content()}
       {state && <Comparison state={state} />}
-      {slipMove && input.printed.aadhaar && (
-        <CounterSlip move={slipMove} printedName={input.printed.aadhaar.name} correctName={input.intended.name} />
+      {slipMove && input.printed.aadhaar && input.printed.passport && (
+        <CounterSlip move={slipMove} printedName={input.printed.aadhaar.name.trim()} correctName={input.printed.passport.name.trim()} />
       )}
     </section>
   )

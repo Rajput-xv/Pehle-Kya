@@ -39,17 +39,26 @@ const english = {
   last: 'You have one name update left. Check the spelling before you submit.',
   sources: 'Official sources',
   done: 'All the records you entered match. You have zero corrections to make.',
-  missing: 'There’s no verified order for every correction you entered. Please share the relevant official text and URL with the project maintainer if you have them.',
+  missing: 'There’s no verified order for these corrections yet. Check the requirements below before applying.',
+  partial: 'Aadhaar step only',
+  separate: 'This step covers Aadhaar only. We can’t confirm which record to fix first. Check the remaining requirements before using an update.',
+  pending: 'Still to check',
+  matched: 'Everything matches',
+  incomplete: 'Check your entries',
+  blocked: 'Check before changing Aadhaar',
+  limit: 'Aadhaar name updates used up',
+  needName: 'Enter the full name.',
+  needDob: 'Enter a complete, valid date of birth.',
   unreachable: 'No order works within the checked rules and the evidence you entered.',
   once: 'One visit is enough under the checked rules.',
   order: 'Your correction order',
   close: 'Close Counter Slip',
   open: 'Preview Counter Slip',
   print: 'Print slip',
-  invalid: 'Enter a full name and a complete, valid date for each record you’ve added.',
+  invalid: 'Add at least one printed record to compare with your correct details.',
   adult: 'This spelling check is only for adults.',
-  proof: 'This Aadhaar check needs an Indian passport with the exact intended name and date of birth.',
-  surname: 'This check covers English spelling changes in the final word only. The spelling before it must match.',
+  proof: 'This app currently checks only a valid Indian passport with a matching name and date of birth. UIDAI also lists other identity proofs. Check List IV for your document.',
+  surname: 'We can’t confirm this is a minor spelling change to the same surname. Check with an Aadhaar Seva Kendra before using a name update.',
   consent: 'Check the three confirmations. This route needs all three.',
   used: 'Enter how many counted Aadhaar name updates you’ve already used.',
 }
@@ -99,23 +108,41 @@ const hindi: typeof english = {
   last: 'नाम बदलने का एक ही मौका बचा है। आवेदन देने से पहले स्पेलिंग जाँच लें।',
   sources: 'आधिकारिक स्रोत',
   done: 'सभी दस्तावेज़ों की जानकारी मेल खाती है। कोई सुधार नहीं चाहिए।',
-  missing: 'सभी सुधारों का क्रम बताने के लिए नियमों की पुष्टि नहीं हो पाई है। संबंधित सरकारी नियम और लिंक हों तो इस प्रोजेक्ट के संचालक से साझा करें।',
+  missing: 'इन सुधारों का क्रम अभी तय नहीं कर सकते। आवेदन से पहले नीचे दी गई ज़रूरी बातें जाँच लें।',
+  partial: 'सिर्फ़ आधार का सुधार',
+  separate: 'यह तरीका सिर्फ़ आधार के लिए है। पहले कौन सा दस्तावेज़ ठीक कराएँ, इसकी पुष्टि नहीं हुई है। नाम बदलने का मौका इस्तेमाल करने से पहले बाकी ज़रूरतें जाँच लें।',
+  pending: 'अभी ये बातें जाँचनी हैं',
+  matched: 'सभी विवरण मेल खाते हैं',
+  incomplete: 'भरी हुई जानकारी जाँचें',
+  blocked: 'आधार बदलने से पहले जाँचें',
+  limit: 'आधार में नाम बदलने के दोनों मौके इस्तेमाल हो चुके हैं',
+  needName: 'पूरा नाम भरें।',
+  needDob: 'जन्मतिथि पूरी और सही भरें।',
   unreachable: 'जाँचे गए नियमों और उपलब्ध प्रमाणों से सुधार का कोई क्रम नहीं मिला।',
   once: 'जाँचे गए नियमों के अनुसार एक बार जाना होगा।',
   order: 'सुधार का क्रम',
   close: 'काउंटर पर्ची बंद करें',
   open: 'काउंटर पर्ची देखें',
   print: 'पर्ची प्रिंट करें',
-  invalid: 'हर दस्तावेज़ में पूरा नाम और सही जन्मतिथि भरें।',
+  invalid: 'मिलान के लिए कम से कम एक दस्तावेज़ की जानकारी भरें।',
   adult: 'यह जाँच सिर्फ़ वयस्कों के लिए है।',
-  proof: 'भारतीय पासपोर्ट पर सही नाम और जन्मतिथि दोनों का हूबहू मिलना ज़रूरी है।',
-  surname: 'यह जाँच सिर्फ़ नाम के आखिरी शब्द की अंग्रेज़ी स्पेलिंग के लिए है। उससे पहले के सभी शब्द मिलने चाहिए।',
+  proof: 'यह ऐप अभी सिर्फ़ सही नाम और जन्मतिथि वाले वैध भारतीय पासपोर्ट की जाँच करता है। UIDAI की सूची IV में पहचान के दूसरे प्रमाण भी हैं।',
+  surname: 'हम पुष्टि नहीं कर सकते कि सिर्फ़ उसी उपनाम की स्पेलिंग में छोटा सुधार है। नाम बदलने का मौका इस्तेमाल करने से पहले आधार सेवा केंद्र से पूछें।',
   consent: 'इस तरीके के लिए तीनों बातों की पुष्टि ज़रूरी है।',
   used: 'बताएँ कि आधार में नाम बदलने के कितने मौके आप इस्तेमाल कर चुके हैं।',
 }
 
 export function useCopy() {
   return useContext(Language) === 'hi' ? hindi : english
+}
+
+const englishGaps: Record<string, string> = {
+  'aadhaar-update-faq': 'Ask an Aadhaar Seva Kendra which updates you can request together.',
+  'aadhaar-dob-correction': 'Ask the centre which proof applies to your date of birth correction.',
+  'pan-correction': 'PAN still needs checking. Confirm the accepted proof with a PAN service centre.',
+  'passport-correction': 'Ask your Passport Office which documents to bring for this change.',
+  'class10-correction': 'Check the deadline, procedure and accepted proof with your school board.',
+  'bank-correction': 'Ask your bank which branch handles this change and what to bring.',
 }
 
 const evidenceGaps: Record<string, string> = {
@@ -127,9 +154,10 @@ const evidenceGaps: Record<string, string> = {
   'bank-correction': 'आपके बैंक की सुधार प्रक्रिया, मान्य प्रमाण और संबंधित कार्यालय की जानकारी चाहिए।',
 }
 
-export function hindiEvidence(source: Evidence) {
-  if ('id' in source && typeof source.id === 'string' && evidenceGaps[source.id]) {
-    return evidenceGaps[source.id]
+export function evidenceHint(source: Evidence, hindi: boolean) {
+  const hints = hindi ? evidenceGaps : englishGaps
+  if ('id' in source && typeof source.id === 'string' && hints[source.id]) {
+    return hints[source.id]
   }
-  return 'इस नियम की पुष्टि के लिए आधिकारिक पाठ और लिंक चाहिए।'
+  return hindi ? 'इस नियम की पुष्टि संबंधित कार्यालय से करें।' : 'Check the current rule with the issuing office.'
 }

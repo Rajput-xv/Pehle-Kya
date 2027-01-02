@@ -46,3 +46,28 @@ test('only ask for evidence for the unresolved PAN', () => {
   const { outcome } = assessCase({ ...input, printed: { ...input.printed, pan } })
   expect(outcome).toMatchObject({ kind: 'missing-evidence', evidence: [{ target: 'pan' }] })
 })
+
+const asha = { ...intended, name: 'Asha Sharma' }
+const aadhaar = { ...asha, name: 'Asha Sarma' }
+const example = { ...input, intended: asha, printed: { aadhaar, passport: asha } }
+
+test('an unresolved PAN leaves the verified Aadhaar move available', () => {
+  const result = assessCase({ ...example, printed: { ...example.printed, pan: aadhaar } })
+  expect(result).toMatchObject({
+    outcome: { kind: 'missing-evidence', evidence: [{ target: 'pan' }] },
+    independentMove: { rule: { target: 'aadhaar', proof: 'passport' } },
+  })
+  expect(assessCase({ ...example, updates: '2', printed: { ...example.printed, pan: aadhaar } }))
+    .not.toHaveProperty('independentMove')
+})
+
+test.each(['Asha Verma', 'Asha Sharna', 'Anya Sarma'])('rejects %s even after confirmation', name => {
+  expect(assessCase({ ...example, printed: { aadhaar: { ...asha, name }, passport: asha } }).outcome.kind)
+    .toBe('blocked')
+})
+
+test.each(['ASHA SHARMA', ' Asha Sharma ', 'Asha   Sharma'])('compares %s without formatting noise', name => {
+  const formatted = { ...asha, name }
+  expect(assessCase({ ...example, printed: { aadhaar, passport: formatted } }).outcome.kind).toBe('path')
+  expect(assessCase({ ...example, printed: { aadhaar: formatted } }).outcome.kind).toBe('already-correct')
+})

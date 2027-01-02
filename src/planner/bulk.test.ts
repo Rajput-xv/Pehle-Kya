@@ -70,7 +70,7 @@ const cases = [
   scenario('nonnumeric Aadhaar count requests count', 'Mira Sharma', 'Mira Sharrma', 'incomplete', { id: '41', updates: 'one', printed: passportPair }),
   scenario('negative count requests count', 'Mira Sharma', 'Mira Sharrma', 'incomplete', { id: '42', updates: '-1', printed: passportPair }),
   scenario('count with leading zeros is accepted', 'Mira Sharma', 'Mira Sharrma', 'path', { id: '43', updates: '01', printed: passportPair }),
-  scenario('case-only surname difference is not ordinary spelling route', 'Mira Sharma', 'Mira Sharma', 'blocked', { id: '44', printed: { aadhaar: { name: 'Mira SHARMA', dob: date }, passport: { name: 'Mira Sharma', dob: date } } }),
+  scenario('capitalization alone needs no correction', 'Mira Sharma', 'Mira Sharma', 'already-correct', { id: '44', printed: { aadhaar: { name: 'Mira SHARMA', dob: date }, passport: { name: 'Mira Sharma', dob: date } } }),
   scenario('punctuation change is not ordinary spelling route', 'Mira Sharma', 'Mira Sharma', 'blocked', { id: '45', printed: { aadhaar: { name: 'Mira-Sharma', dob: date }, passport: { name: 'Mira Sharma', dob: date } } }),
   scenario('two-word given name with surname spelling change', 'Mira Devi Sharma', 'Mira Devi Sharma', 'path', { id: '46', printed: { aadhaar: { name: 'Mira Devi Sharrma', dob: date }, passport: { name: 'Mira Devi Sharma', dob: date } } }),
   scenario('given-name initial change blocks surname route', 'Mira R Devi Sharma', 'Mira R Devi Sharma', 'blocked', { id: '47', printed: { aadhaar: { name: 'Mira Devi Sharrma', dob: date }, passport: { name: 'Mira R Devi Sharma', dob: date } } }),
